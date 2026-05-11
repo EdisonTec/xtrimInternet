@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Xtrim Internet y Streaming</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+body{
+    background:#f5f5f5;
+    color:#222;
+    overflow-x:hidden;
+}
+
+/* ===== COLORES ===== */
+
+:root{
+    --morado:#6d1b9a;
+    --morado2:#8e24aa;
+    --amarillo:#ffd600;
+    --verde:#25d366;
+    --oscuro:#111;
+}
+
+/* ===== HEADER ===== */
+
+header{
+    width:100%;
+    background:linear-gradient(90deg,var(--morado),var(--morado2));
+    padding:18px 8%;
+    position:fixed;
+    top:0;
+    left:0;
+    z-index:1000;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    box-shadow:0 4px 15px rgba(0,0,0,.2);
+}
+
+.logo{
+    color:white;
+    font-size:2rem;
+    font-weight:800;
+}
+
+.logo span{
+    color:var(--amarillo);
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    margin-left:25px;
+    font-weight:500;
+    transition:.3s;
+}
+
+nav a:hover{
+    color:var(--amarillo);
+}
+
+/* ===== HERO ===== */
+
+.hero{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:120px 8% 80px;
+    background:
+    linear-gradient(rgba(0,0,0,.65),rgba(0,0,0,.65)),
+    url('https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=2070&auto=format&fit=crop');
+    background-size:cover;
+    background-position:center;
+    text-align:center;
+    color:white;
+}
+
+.hero-content{
+    max-width:900px;
+}
+
+.hero h1{
+    font-size:4rem;
+    line-height:1.1;
+    margin-bottom:20px;
+    font-weight:800;
+}
+
+.hero h1 span{
+    color:var(--amarillo);
+}
+
+.hero p{
+    font-size:1.2rem;
+    margin-bottom:35px;
+    color:#eee;
+}
+
+.hero-buttons{
+    display:flex;
+    justify-content:center;
+    gap:20px;
+    flex-wrap:wrap;
+}
+
+.btn{
+    padding:15px 30px;
+    border-radius:12px;
+    text-decoration:none;
+    font-weight:700;
+    transition:.3s;
+    display:inline-block;
+}
+
+.btn-primary{
+    background:var(--amarillo);
+    color:black;
+}
+
+.btn-primary:hover{
+    transform:translateY(-5px);
+}
+
+.btn-whatsapp{
+    background:var(--verde);
+    color:white;
+}
+
+.btn-whatsapp:hover{
+    transform:translateY(-5px);
+}
+
+/* ===== SECCIONES ===== */
+
+section{
+    padding:90px 8%;
+}
+
+.section-title{
+    text-align:center;
+    margin-bottom:60px;
+}
+
+.section-title h2{
+    font-size:3rem;
+    color:var(--morado);
+    margin-bottom:15px;
+}
+
+.section-title p{
+    color:#555;
+    max-width:800px;
+    margin:auto;
+}
+
+/* ===== PLANES ===== */
+
+.plans{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:30px;
+}
+
+.plan-card{
+    background:white;
+    border-radius:25px;
+    padding:35px;
+    box-shadow:0 5px 20px rgba(0,0,0,.08);
+    transition:.4s;
+    position:relative;
+    overflow:hidden;
+}
+
+.plan-card:hover{
+    transform:translateY(-10px);
+    box-shadow:0 15px 35px rgba(0,0,0,.15);
+}
+
+.tag{
+    position:absolute;
+    top:20px;
+    right:20px;
+    background:var(--amarillo);
+    color:black;
+    padding:8px 15px;
+    border-radius:30px;
+    font-size:.8rem;
+    font-weight:700;
+}
+
+.plan-card h3{
+    font-size:2.7rem;
+    color:var(--morado);
+}
+
+.plan-card h4{
+    font-size:1.5rem;
+    margin-bottom:15px;
+}
+
+.price{
+    font-size:3rem;
+    font-weight:800;
+    margin-bottom:25px;
+}
+
+.plan-card ul{
+    list-style:none;
+    margin-bottom:30px;
+}
+
+.plan-card ul li{
+    margin-bottom:15px;
+    color:#444;
+}
+
+.plan-card ul li i{
+    color:var(--morado);
+    margin-right:10px;
+}
+
+.plan-btn{
+    width:100%;
+    text-align:center;
+    background:var(--morado);
+    color:white;
+}
+
+.plan-btn:hover{
+    background:var(--morado2);
+}
+
+/* ===== DISNEY ===== */
+
+.disney{
+    background:linear-gradient(135deg,#050505,#121212);
+    color:white;
+    border-radius:30px;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+    gap:40px;
+    align-items:center;
+}
+
+.disney-text h2{
+    font-size:3rem;
+    margin-bottom:20px;
+}
+
+.disney-text h2 span{
+    color:#00bfff;
+}
+
+.disney-text p{
+    line-height:1.8;
+    color:#ddd;
+    margin-bottom:30px;
+}
+
+.disney-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:20px;
+}
+
+.disney-card{
+    background:#1a1a1a;
+    padding:25px;
+    border-radius:20px;
+    text-align:center;
+    transition:.3s;
+}
+
+.disney-card:hover{
+    transform:scale(1.05);
+}
+
+.disney-card i{
+    font-size:2rem;
+    margin-bottom:15px;
+    color:#00bfff;
+}
+
+/* ===== DEPORTES ===== */
+
+.sports{
+    background:linear-gradient(135deg,var(--morado),#311b92);
+    color:white;
+    border-radius:30px;
+    text-align:center;
+}
+
+.sports h2{
+    font-size:3rem;
+    margin-bottom:20px;
+}
+
+.sports p{
+    max-width:850px;
+    margin:auto;
+    line-height:1.8;
+}
+
+.sports-grid{
+    margin-top:50px;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:25px;
+}
+
+.sports-card{
+    background:rgba(255,255,255,.1);
+    padding:30px;
+    border-radius:20px;
+    backdrop-filter:blur(8px);
+}
+
+.sports-card i{
+    font-size:2.5rem;
+    color:var(--amarillo);
+    margin-bottom:15px;
+}
+
+/* ===== FOOTER ===== */
+
+footer{
+    background:#111;
+    color:white;
+    text-align:center;
+    padding:40px 8%;
+}
+
+/* ===== WHATSAPP ===== */
+
+.whatsapp{
+    position:fixed;
+    width:70px;
+    height:70px;
+    background:var(--verde);
+    bottom:25px;
+    right:25px;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:white;
+    font-size:35px;
+    text-decoration:none;
+    box-shadow:0 5px 15px rgba(0,0,0,.3);
+    z-index:999;
+    animation:float 2s infinite;
+}
+
+@keyframes float{
+    0%{transform:translateY(0);}
+    50%{transform:translateY(-8px);}
+    100%{transform:translateY(0);}
+}
+
+/* ===== RESPONSIVE ===== */
+
+@media(max-width:900px){
+
+    nav{
+        display:none;
+    }
+
+    .hero h1{
+        font-size:2.5rem;
+    }
+
+    .section-title h2,
+    .sports h2,
+    .disney-text h2{
+        font-size:2.2rem;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header>
+
+<div class="logo">
+x<span>trim</span>
+</div>
+
+<nav>
+<a href="#planes">Planes</a>
+<a href="#disney">Disney+</a>
+<a href="#deportes">Deportes</a>
+<a href="#contacto">Contacto</a>
+</nav>
+
+</header>
+
+<!-- HERO -->
+
+<section class="hero">
+
+<div class="hero-content">
+
+<h1>
+Internet Ultra Rápido y el mejor <span>Streaming</span>
+</h1>
+
+<p>
+Disfruta internet 100% fibra óptica, Disney+, ESPN, LigaPro,
+Mundial 2026 y entretenimiento premium con la máxima velocidad y estabilidad.
+</p>
+
+<div class="hero-buttons">
+
+<a href="#planes" class="btn btn-primary">
+Ver planes
+</a>
+
+<a href="https://wa.me/593963752435?text=Hola,%20quiero%20informaci%C3%B3n%20de%20los%20planes%20Xtrim"
+class="btn btn-whatsapp" target="_blank">
+
+Escríbeme por WhatsApp
+
+</a>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- PLANES -->
+
+<section id="planes">
+
+<div class="section-title">
+
+<h2>Planes Xtrim</h2>
+
+<p>
+Elige el plan perfecto para tu hogar y disfruta navegación rápida,
+streaming en alta calidad y entretenimiento sin interrupciones.
+</p>
+
+</div>
+
+<div class="plans">
+
+<!-- PLAN ESSENTIAL -->
+
+<div class="plan-card">
+
+<div class="tag">Popular</div>
+
+<h3>300</h3>
+<h4>Plan Essential</h4>
+
+<div class="price">$17.80</div>
+
+<ul>
+
+<li><i class="fa-solid fa-wifi"></i>Internet 100% fibra óptica</li>
+
+<li><i class="fa-solid fa-bolt"></i>Instalación gratis</li>
+
+<li><i class="fa-solid fa-gift"></i>1 mes gratis</li>
+
+</ul>
+
+<a href="https://wa.me/593963752435?text=Hola,%20quiero%20contratar%20el%20Plan%20Essential"
+class="btn plan-btn" target="_blank">
+
+Contrata ahora
+
+</a>
+
+</div>
+
+<!-- PLAN ADVANCE -->
+
+<div class="plan-card">
+
+<div class="tag">Recomendado</div>
+
+<h3>500</h3>
+<h4>Plan Advance</h4>
+
+<div class="price">$19.13</div>
+
+<ul>
+
+<li><i class="fa-solid fa-wifi"></i>Internet 100% fibra óptica</li>
+
+<li><i class="fa-solid fa-bolt"></i>Instalación gratis</li>
+
+<li><i class="fa-solid fa-gift"></i>1 mes gratis</li>
+
+<li><i class="fa-solid fa-tv"></i>Zapping Esencial +40 canales</li>
+
+<li><i class="fa-solid fa-mobile-screen"></i>5 dispositivos</li>
+
+</ul>
+
+<a href="https://wa.me/593963752435?text=Hola,%20quiero%20contratar%20el%20Plan%20Advance"
+class="btn plan-btn" target="_blank">
+
+Contrata ahora
+
+</a>
+
+</div>
+
+<!-- PLAN ELITE PLUS -->
+
+<div class="plan-card">
+
+<div class="tag">Streaming</div>
+
+<h3>800</h3>
+<h4>Plan Elite Plus</h4>
+
+<div class="price">$25.50</div>
+
+<ul>
+
+<li><i class="fa-solid fa-wifi"></i>Internet 100% fibra óptica</li>
+
+<li><i class="fa-solid fa-bolt"></i>Instalación gratis</li>
+
+<li><i class="fa-solid fa-gift"></i>1 mes gratis</li>
+
+<li><i class="fa-solid fa-tv"></i>Zapping +40 canales</li>
+
+<li><i class="fa-brands fa-disney"></i>Disney+ Premium</li>
+
+<li><i class="fa-solid fa-mobile-screen"></i>4 dispositivos</li>
+
+</ul>
+
+<a href="https://wa.me/593963752435?text=Hola,%20quiero%20contratar%20el%20Plan%20Elite%20Plus"
+class="btn plan-btn" target="_blank">
+
+Contrata ahora
+
+</a>
+
+</div>
+
+<!-- PLAN ELITE PRO -->
+
+<div class="plan-card">
+
+<div class="tag">Fútbol</div>
+
+<h3>800</h3>
+<h4>Plan Elite Pro</h4>
+
+<div class="price">$30.00</div>
+
+<ul>
+
+<li><i class="fa-solid fa-wifi"></i>Internet 100% fibra óptica</li>
+
+<li><i class="fa-solid fa-bolt"></i>Instalación gratis</li>
+
+<li><i class="fa-solid fa-gift"></i>1 mes gratis</li>
+
+<li><i class="fa-solid fa-tv"></i>Zapping +40 canales</li>
+
+<li><i class="fa-solid fa-trophy"></i>Campeonato Serie A y B</li>
+
+<li><i class="fa-solid fa-mobile-screen"></i>5 dispositivos</li>
+
+</ul>
+
+<a href="https://wa.me/593963752435?text=Hola,%20quiero%20contratar%20el%20Plan%20Elite%20Pro"
+class="btn plan-btn" target="_blank">
+
+Contrata ahora
+
+</a>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ===== STREAMING INDIVIDUAL ===== -->
+
+
+
+<!-- -->
+<!-- DISNEY -->
+
+<section id="disney" class="disney">
+
+<div class="disney-text">
+
+<h2>
+Todo el universo de <span>Disney+</span>
+</h2>
+
+<p>
+Disfruta películas, series y deportes en vivo con contenido exclusivo de
+Marvel, Pixar, Star Wars, National Geographic, Hulu y todos los canales de ESPN.
+La mejor experiencia de entretenimiento para toda la familia.
+</p>
+
+<a href="https://wa.me/593963752435?text=Hola,%20quiero%20Disney+%20con%20Xtrim"
+class="btn btn-primary" target="_blank">
+
+Quiero Disney+
+
+</a>
+
+</div>
+
+<div class="disney-grid">
+
+<div class="disney-card">
+<i class="fa-solid fa-mask"></i>
+<h3>Marvel</h3>
+<p>Superhéroes y acción épica.</p>
+</div>
+
+<div class="disney-card">
+<i class="fa-solid fa-rocket"></i>
+<h3>Star Wars</h3>
+<p>La galaxia más famosa del cine.</p>
+</div>
+
+<div class="disney-card">
+<i class="fa-solid fa-film"></i>
+<h3>Pixar</h3>
+<p>Películas animadas increíbles.</p>
+</div>
+
+<div class="disney-card">
+<i class="fa-solid fa-earth-americas"></i>
+<h3>National Geographic</h3>
+<p>Documentales y aventuras.</p>
+</div>
+
+<div class="disney-card">
+<i class="fa-solid fa-clapperboard"></i>
+<h3>Hulu</h3>
+<p>Series y estrenos exclusivos.</p>
+</div>
+
+<div class="disney-card">
+<i class="fa-solid fa-futbol"></i>
+<h3>ESPN</h3>
+<p>Todos los deportes en vivo.</p>
+</div>
+
+</div>
+
+</section>
+
+<!-- DEPORTES -->
+
+<section id="deportes" class="sports">
+
+<h2>
+Campeonato Nacional y Mundial 2026
+</h2>
+
+<p>
+Vive toda la emoción del fútbol ecuatoriano y el Mundial 2026
+con la mejor velocidad y estabilidad de Xtrim.
+Disfruta transmisiones en vivo, partidos exclusivos y deportes premium.
+</p>
+
+<div class="sports-grid">
+
+<div class="sports-card">
+<i class="fa-solid fa-trophy"></i>
+<h3>Liga Serie A</h3>
+<p>Los mejores equipos del país.</p>
+</div>
+
+<div class="sports-card">
+<i class="fa-solid fa-futbol"></i>
+<h3>Liga Serie B</h3>
+<p>Emoción total cada jornada.</p>
+</div>
+
+<div class="sports-card">
+<i class="fa-solid fa-globe"></i>
+<h3>Mundial 2026</h3>
+<p>La máxima fiesta del fútbol.</p>
+</div>
+
+<div class="sports-card">
+<i class="fa-solid fa-tv"></i>
+<h3>ESPN</h3>
+<p>Canales deportivos premium.</p>
+</div>
+
+</div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer id="contacto">
+
+<h2>Asesor comercial Edison Ruben</h2>
+
+<br>
+
+<p>
+Xtrim un mundo de posibilidades lo que tu quieres del internet.
+</p>
+
+<br>
+
+<p>
+WhatsApp: 0963752435
+</p>
+
+</footer>
+
+<!-- BOTON WHATSAPP -->
+
+<a href="https://wa.me/593963752435?text=Hola,%20quiero%20informaci%C3%B3n%20de%20los%20planes%20Xtrim"
+class="whatsapp"
+target="_blank">
+
+<i class="fa-brands fa-whatsapp"></i>
+
+</a>
+
+</body>
+</html>
